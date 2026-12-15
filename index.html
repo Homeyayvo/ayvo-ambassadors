@@ -12,7 +12,7 @@
         return;
       }
       // Keep payment and authentication return URLs working for existing users.
-      if (params.has('billing') || params.has('code') || params.has('token_hash') || location.hash) return;
+      if (['success', 'cancelled', 'return'].includes(params.get('billing')) || params.has('code') || params.has('token_hash') || location.hash) return;
       location.replace('https://ayvobeatmaker.com/');
     })();
   </script>
