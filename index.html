@@ -3,6 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <script>
+    (() => {
+      const params = new URLSearchParams(location.search);
+      if (params.has('listen')) {
+        location.replace('https://listen.ayvobeatmaker.com/' + location.search + location.hash);
+        return;
+      }
+      // Keep payment and authentication return URLs working for existing users.
+      if (params.has('billing') || params.has('code') || params.has('token_hash') || location.hash) return;
+      location.replace('https://ayvobeatmaker.com/');
+    })();
+  </script>
   <meta name="theme-color" content="#090909">
   <title>AYVO</title>
   <meta name="description" content="Toute ta vie de beatmaker, au même endroit.">
