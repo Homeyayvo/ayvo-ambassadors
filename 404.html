@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+  <meta name="referrer" content="no-referrer">
+  <title>Page introuvable</title>
+  <style>
+    :root{color-scheme:light dark;font:16px system-ui,sans-serif}
+    body{margin:0;min-height:100vh;display:grid;place-items:center;text-align:center}
+    main{padding:24px} h1{font-size:clamp(24px,5vw,36px);letter-spacing:-.04em}
+    a{color:inherit;text-underline-offset:4px}
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Cette page n’existe plus.</h1>
+    <a href="https://ayvobeatmaker.com/">Aller sur le site officiel</a>
+  </main>
+  <script>
+    // Keep callbacks from installed versions working without serving the old app.
+    (() => {
+      const home = 'https://ayvobeatmaker.com/';
+      const path = location.pathname;
+      if (/^\/docs\/(privacy|support|account-deletion)\.html$/.test(path)) {
+        location.replace(home + path.slice(6));
+        return;
+      }
+      if (path !== '/' && path !== '/index.html') return;
+      const params = new URLSearchParams(location.search);
+      const billing = params.get('billing');
+      if (['success','cancelled','return'].includes(billing)) {
+        const session = params.get('session_id');
+        const url = 'ayvo://billing/' + billing + (session ? '?session_id=' + encodeURIComponent(session) : '');
+        document.querySelector('h1').textContent = 'Retour à AYVO';
+        const link = document.querySelector('a');
+        link.textContent = 'Ouvrir l’application';
+        link.href = url;
+        location.href = url;
+        return;
+      }
+      if (params.has('listen')) {
+        location.replace('https://listen.ayvobeatmaker.com/' + location.search + location.hash);
+      } else if (params.has('code') || params.has('token_hash') || new URLSearchParams(location.hash.slice(1)).has('access_token')) {
+        location.replace(home + 'app/' + location.search + location.hash);
+      } else if (params.has('connect') || params.has('ambassador')) {
+        location.replace(home + 'app/');
+      }
+    })();
+  </script>
+</body>
+</html>
